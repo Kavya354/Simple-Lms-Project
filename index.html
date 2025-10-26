@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple LMS - Professional Learning Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginPage" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="logo-icon"></div>
+                    <span>Simple LMS</span>
+                </div>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to continue your learning journey</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <a href="#" class="auth-link" onclick="showSignup()">Sign up</a>
+            </div>
+        </div>
+    </div>
+    <div id="signupPage" class="auth-container" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="logo-icon"></div>
+                    <span>Simple LMS</span>
+                </div>
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Start your learning journey today</p>
+            </div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label class="form-label" for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-input" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-input" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-input" placeholder="Create a strong password" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signupRole">Register as</label>
+                    <select id="signupRole" class="form-input" required>
+                        <option value="learner">Learner</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="#" class="auth-link" onclick="showLogin()">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="learnerDashboard" style="display: none;">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Simple LMS</span>
+                </div>
+                <div class="nav-search">
+                    <input type="text" id="learnerSearch" class="search-input" placeholder="Search courses...">
+                </div>
+                <div class="nav-actions">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="learnerAvatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name" id="learnerName">User</div>
+                            <div class="user-role">Learner</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="welcome-hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome back, <span id="heroLearnerName">Learner</span>! 👋</h1>
+                    <p class="hero-subtitle">Continue your learning journey and achieve your goals</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="enrolledCount">0</div>
+                            <div class="stat-label">Courses Enrolled</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="completedCount">0</div>
+                            <div class="stat-label">Lessons Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="avgScore">0%</div>
+                            <div class="stat-label">Avg Quiz Score</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="courses-section">
+                    <div class="section-header">
+                        <h2 class="section-title">My Courses</h2>
+                    </div>
+                    <div class="courses-grid" id="enrolledCourses"></div>
+
+                    <div class="section-header" style="margin-top: 2rem;">
+                        <h2 class="section-title">All Courses</h2>
+                    </div>
+                    <div class="courses-grid" id="allCourses"></div>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Your Progress</h3>
+                        <div class="progress-stats">
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <div class="stat-number" id="sidebarEnrolled">0</div>
+                                    <div class="stat-text">Active Courses</div>
+                                </div>
+                                <div class="stat-icon stat-icon-primary">📚</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <div class="stat-number" id="sidebarCompleted">0</div>
+                                    <div class="stat-text">Completed Lessons</div>
+                                </div>
+                                <div class="stat-icon stat-icon-success">✓</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <div class="stat-number" id="sidebarStreak">7</div>
+                                    <div class="stat-text">Day Streak</div>
+                                </div>
+                                <div class="stat-icon stat-icon-warning">🔥</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminDashboard" style="display: none;">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">E</div>
+                    <span> Admin</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-primary" onclick="showAddCourse()">+ Add Course</button>
+                    <div class="user-profile">
+                        <div class="user-avatar" id="adminAvatar">A</div>
+                        <div class="user-info">
+                            <div class="user-name" id="adminName">Admin</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="admin-header">
+                <h1 class="admin-title">Course Management</h1>
+                <p class="admin-subtitle">Manage courses, lessons, and quizzes</p>
+            </div>
+
+            <div class="admin-grid" id="adminCoursesList"></div>
+        </div>
+    </div>
+
+
+    <div id="coursePage" style="display: none;">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Simple LMS</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" onclick="backToDashboard()">← Back</button>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="course-detail-container">
+                <div class="course-detail-card">
+                    <div class="course-detail-header">
+                        <div class="course-icon-large" id="courseIconLarge">📚</div>
+                        <div>
+                            <h1 id="courseDetailTitle">Course Title</h1>
+                            <p id="courseDetailDesc">Course description</p>
+                            <div class="course-meta-large" id="courseMetaLarge"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header-large">
+                            <span>Your Progress</span>
+                            <span id="courseProgressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill" id="courseProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <h2 class="lessons-title">Course Lessons</h2>
+                    <div id="lessonsList"></div>
+
+                    <div class="course-actions-footer">
+                        <button class="btn btn-primary btn-lg" onclick="showQuiz()">Take Quiz</button>
+                        <button class="btn btn-outline btn-lg" onclick="backToDashboard()">Back to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quizPage" style="display: none;">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Simple LMS</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" onclick="showCoursePage()">← Back to Course</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="quiz-container">
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h1 class="quiz-title">Course Assessment Quiz</h1>
+                        <p class="quiz-subtitle">Test your knowledge and understanding</p>
+                    </div>
+                    
+                    <form id="quizForm">
+                        <div id="quizQuestions"></div>
+                        <div class="quiz-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">Submit Quiz</button>
+                            <button type="button" class="btn btn-outline btn-lg" onclick="resetQuiz()">Reset</button>
+                        </div>
+                    </form>
+
+                    <div id="quizResult" class="quiz-result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Course</h2>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="courseForm">
+                <div class="form-group">
+                    <label class="form-label">Course Title</label>
+                    <input type="text" id="courseTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="courseDescription" class="form-input" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Icon (Emoji)</label>
+                        <input type="text" id="courseIcon" class="form-input" placeholder="📚" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Level</label>
+                        <select id="courseLevel" class="form-input" required>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Duration</label>
+                        <input type="text" id="courseDuration" class="form-input" placeholder="5 hours" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Lessons (one per line)</label>
+                    <textarea id="courseLessons" class="form-input" rows="6" placeholder="Introduction&#10;Variables & Types&#10;Control Flow" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Quiz Questions (JSON format)</label>
+                    <textarea id="courseQuiz" class="form-input" rows="8" placeholder='[{"question":"What is...?","options":["A","B","C","D"],"correct":0}]' required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save Course</button>
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
